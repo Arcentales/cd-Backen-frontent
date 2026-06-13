@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#3755c3",
+                    "surface-container": "#e5eeff",
+                    "inverse-on-surface": "#eaf1ff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#191c1d",
+                    "on-surface": "#121c28",
+                    "surface-container-highest": "#d9e3f4",
+                    "surface-container-high": "#dfe9fa",
+                    "tertiary": "#323536",
+                    "on-secondary-container": "#00714d",
+                    "on-secondary-fixed-variant": "#005236",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-surface-variant": "#444653",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#173bab",
+                    "primary-fixed-dim": "#b8c4ff",
+                    "on-tertiary-container": "#b9bbbc",
+                    "outline": "#757684",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "on-background": "#121c28",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#a8b8ff",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed": "#dde1ff",
+                    "primary-container": "#1e40af",
+                    "inverse-surface": "#27313e",
+                    "on-primary-fixed": "#001453",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "secondary-container": "#6cf8bb",
+                    "background": "#f8f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary": "#006c49",
+                    "tertiary-container": "#494b4c",
+                    "surface": "#f8f9ff",
+                    "outline-variant": "#c4c5d5",
+                    "surface-dim": "#d1dbec",
+                    "error-container": "#ffdad6",
+                    "surface-bright": "#f8f9ff",
+                    "tertiary-fixed": "#e1e3e4",
+                    "primary": "#00288e",
+                    "surface-variant": "#d9e3f4",
+                    "inverse-primary": "#b8c4ff",
+                    "surface-container-low": "#eef4ff",
+                    "on-secondary-fixed": "#002113"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "md": "16px",
+                    "base": "4px",
+                    "xl": "32px",
+                    "container-max": "1280px",
+                    "2xl": "48px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Inter"],
+                    "h2": ["Inter"],
+                    "h1": ["Inter"],
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "button": ["Inter"],
+                    "h3": ["Inter"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "button": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar from JSON Guidance -->
+<header class="sticky top-0 z-40 flex justify-between items-center px-6 py-3 w-full bg-white border-b border-gray-200 shadow-sm font-['Inter'] antialiased">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold text-blue-800">ComercioPro</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-gray-50 border border-gray-200 rounded-lg px-3 py-1.5 w-64">
+<span class="material-symbols-outlined text-gray-400 mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full" placeholder="Buscar venta..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-500 cursor-pointer hover:bg-gray-50 p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-gray-500 cursor-pointer hover:bg-gray-50 p-2 rounded-full transition-colors" data-icon="help_outline">help_outline</span>
+<img alt="User profile photo" class="w-8 h-8 rounded-full object-cover border border-gray-200" data-alt="A professional headshot of a business manager in a modern office environment, featuring high-key lighting and a clean, minimalist background. The style is Corporate Modern with soft focus on the surroundings, using a palette of whites and deep blues that aligns with the premium software brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpQZyCN3dMqiJ0TlonE-ENekZcyovJleGVrg5yulUrtjMuCcAcMf8scXXqTuxVzXdkR3fFIzlnFhw4VRLPYammKrHalFC9A5hOAV983r43orje_UoBkSBbq7kjiBn4K5mTdNWkV1xjU1r6o1Fh4Wl3r7nR1XrGMAwoeJROjHLmDBsrX7QDnTvYz8x-2EIuaDJRu6-ip9ffF8gUYV0H8e1KZuim2Cmiw3AtIMOp9b2ZApQUVq9ASWhkrYXFxTTOAO-CCBEnLPFjlCzF"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar from JSON Guidance -->
+<aside class="hidden md:flex flex-col h-full sticky left-0 top-0 w-64 bg-gray-50 border-r border-gray-200 overflow-y-auto">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-1">
+<img alt="Business logo" class="w-10 h-10 rounded-lg" data-alt="A minimalist logo for a high-end commercial management software, presented as a clean graphic element against a soft blue background. The imagery communicates growth and reliability through simple geometric shapes, maintaining a professional corporate aesthetic with high-quality digital rendering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDY965jcAFWJW5bZHuySQQl2DRXK7aLDl6Fv5oTR8zTT91A9f0vnng-umZX5tSJ336bpVriM0fSFdSCXCZBD_5ldKxdxOhRpiWWw-IpO7OahjZmXXx5rBfGIGKYWvgqxKswzq1pU1_-KLgykx2-0ZeEZdRk4zKG0ztlLXUDJdYCzJkF8byOFR_45jenF6OpejsLBtOo1WLVt7GXzq-wsNAP3DQ9aZGvguXLJ3-fM2NZzz0oYpNxE4W3VoZVDUYatdX-w-MUI_fi8cTk"/>
+<div>
+<h2 class="text-lg font-black tracking-tight text-blue-900 leading-tight">Gestión Local</h2>
+<p class="text-xs text-gray-500">Administrador</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-100 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-700" data-icon="dashboard">dashboard</span>
+<span class="font-medium text-sm">Panel de Control</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-100 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-700" data-icon="inventory_2">inventory_2</span>
+<span class="font-medium text-sm">Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-50 text-blue-700 border-r-4 border-blue-700 font-medium text-sm transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span>Punto de Venta</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-100 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined group-hover:text-blue-700" data-icon="query_stats">query_stats</span>
+<span class="font-medium text-sm">Reportes</span>
+</a>
+</nav>
+<div class="mt-auto p-3 border-t border-gray-200">
+<a class="flex items-center gap-3 px-4 py-3 text-gray-600 hover:bg-gray-100 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium text-sm">Configuración</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-red-600 hover:bg-red-50 transition-all rounded-lg group" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-medium text-sm">Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-6 md:p-lg overflow-y-auto bg-surface-container-low">
+<div class="max-w-[1280px] mx-auto">
+<header class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="font-h1 text-h1 text-on-surface">Punto de Venta</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Registra una nueva venta de forma rápida.</p>
+</div>
+<div class="flex items-center gap-3 bg-white px-4 py-2 rounded-xl shadow-sm border border-outline-variant">
+<span class="material-symbols-outlined text-secondary" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-caps text-label-caps text-on-surface">24 OCTUBRE, 2023</span>
+</div>
+</header>
+<!-- Grid Layout for POS -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Left Column: Selected Products -->
+<section class="lg:col-span-7 flex flex-col gap-md">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden flex flex-col min-h-[500px]">
+<div class="p-md bg-surface-container border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-h3 text-h3 text-on-surface">Venta Actual</h3>
+<span class="bg-primary text-on-primary text-xs font-bold px-2.5 py-1 rounded-full">3 ÍTEMS</span>
+</div>
+<div class="flex-1 overflow-y-auto">
+<table class="w-full text-left">
+<thead class="bg-gray-50 border-b border-outline-variant">
+<tr>
+<th class="px-md py-3 font-label-caps text-label-caps text-on-surface-variant">PRODUCTO</th>
+<th class="px-md py-3 font-label-caps text-label-caps text-on-surface-variant text-center">CANT.</th>
+<th class="px-md py-3 font-label-caps text-label-caps text-on-surface-variant text-right">PRECIO</th>
+<th class="px-md py-3 font-label-caps text-label-caps text-on-surface-variant text-right">SUBTOTAL</th>
+<th class="px-md py-3 w-10"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-gray-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400" data-icon="inventory">inventory</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Cámara Digital Alpha X500</p>
+<p class="text-xs text-on-surface-variant">SKU: CAM-500-BK</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center justify-center gap-2">
+<button class="w-8 h-8 rounded border border-outline text-on-surface hover:bg-gray-50 active:scale-95 transition-all">-</button>
+<span class="w-6 text-center font-bold">1</span>
+<button class="w-8 h-8 rounded border border-outline text-on-surface hover:bg-gray-50 active:scale-95 transition-all">+</button>
+</div>
+</td>
+<td class="px-md py-md text-right font-body-md">$1,200.00</td>
+<td class="px-md py-md text-right font-body-md font-bold text-primary">$1,200.00</td>
+<td class="px-md py-md text-right">
+<button class="text-error hover:bg-error-container p-1.5 rounded transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-gray-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400" data-icon="inventory">inventory</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Trípode Profesional ProGrip</p>
+<p class="text-xs text-on-surface-variant">SKU: TRI-PRO-SL</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center justify-center gap-2">
+<button class="w-8 h-8 rounded border border-outline text-on-surface hover:bg-gray-50 active:scale-95 transition-all">-</button>
+<span class="w-6 text-center font-bold">2</span>
+<button class="w-8 h-8 rounded border border-outline text-on-surface hover:bg-gray-50 active:scale-95 transition-all">+</button>
+</div>
+</td>
+<td class="px-md py-md text-right font-body-md">$85.00</td>
+<td class="px-md py-md text-right font-body-md font-bold text-primary">$170.00</td>
+<td class="px-md py-md text-right">
+<button class="text-error hover:bg-error-container p-1.5 rounded transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-md py-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-gray-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400" data-icon="inventory">inventory</span>
+</div>
+<div>
+<p class="font-body-md text-on-surface font-semibold">Memoria SD 128GB Ultra</p>
+<p class="text-xs text-on-surface-variant">SKU: MEM-128-SD</p>
+</div>
+</div>
+</td>
+<td class="px-md py-md">
+<div class="flex items-center justify-center gap-2">
+<button class="w-8 h-8 rounded border border-outline text-on-surface hover:bg-gray-50 active:scale-95 transition-all">-</button>
+<span class="w-6 text-center font-bold">1</span>
+<button class="w-8 h-8 rounded border border-outline text-on-surface hover:bg-gray-50 active:scale-95 transition-all">+</button>
+</div>
+</td>
+<td class="px-md py-md text-right font-body-md">$45.00</td>
+<td class="px-md py-md text-right font-body-md font-bold text-primary">$45.00</td>
+<td class="px-md py-md text-right">
+<button class="text-error hover:bg-error-container p-1.5 rounded transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-lg bg-gray-50 border-t border-outline-variant">
+<div class="flex justify-between mb-2">
+<span class="text-on-surface-variant font-body-md">Subtotal</span>
+<span class="text-on-surface font-body-md font-medium">$1,415.00</span>
+</div>
+<div class="flex justify-between mb-4">
+<span class="text-on-surface-variant font-body-md">Impuestos (16%)</span>
+<span class="text-on-surface font-body-md font-medium">$226.40</span>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant pt-4">
+<span class="text-on-surface font-h2 font-bold">TOTAL</span>
+<span class="text-primary font-h1 font-black">$1,641.40</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Product Search & Action -->
+<section class="lg:col-span-5 flex flex-col gap-lg">
+<!-- Search Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-lg">
+<h3 class="font-h3 text-h3 text-on-surface mb-md">Buscador de Productos</h3>
+<div class="relative mb-lg">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none text-body-md" placeholder="Escanea código de barras o escribe nombre..." type="text"/>
+</div>
+<div class="space-y-3">
+<p class="font-label-caps text-label-caps text-on-surface-variant">RESULTADOS RECIENTES</p>
+<!-- Result Card 1 -->
+<div class="p-3 bg-white border border-outline-variant rounded-xl flex items-center justify-between hover:border-primary cursor-pointer transition-all group">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-gray-50 rounded-lg flex items-center justify-center text-outline">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Batería LP-E17</p>
+<p class="text-xs text-on-surface-variant">Stock: 12 unidades</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-md font-bold text-on-surface">$55.00</span>
+<button class="bg-secondary-container text-on-secondary-container w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+<!-- Result Card 2 -->
+<div class="p-3 bg-white border border-outline-variant rounded-xl flex items-center justify-between hover:border-primary cursor-pointer transition-all group">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-gray-50 rounded-lg flex items-center justify-center text-outline">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</div>
+<div>
+<p class="font-body-md font-semibold text-on-surface">Lente 50mm f/1.8</p>
+<p class="text-xs text-on-surface-variant">Stock: 3 unidades</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="font-body-md font-bold text-on-surface">$199.00</span>
+<button class="bg-secondary-container text-on-secondary-container w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary & Final Action -->
+<div class="bg-surface-container-highest rounded-xl border-2 border-primary-container p-lg flex flex-col gap-lg shadow-md">
+<div class="flex items-center gap-4">
+<div class="bg-primary-container p-3 rounded-full">
+<span class="material-symbols-outlined text-on-primary-container text-3xl" data-icon="payments">payments</span>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-primary">MÉTODO DE PAGO</p>
+<p class="font-h3 text-h3 text-on-surface font-bold">Efectivo / Tarjeta</p>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-primary text-on-primary py-5 rounded-xl font-button text-body-lg shadow-lg hover:bg-opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined text-2xl" data-icon="print">print</span>
+<span>Finalizar Venta e Imprimir Factura</span>
+</button>
+<div class="flex gap-3">
+<button class="flex-1 border border-outline text-on-surface py-3 rounded-lg font-button hover:bg-surface-container transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+<span>Guardar Borrador</span>
+</button>
+<button class="flex-1 border border-error text-error py-3 rounded-lg font-button hover:bg-error-container transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+<span>Cancelar</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Category Grid -->
+<div class="grid grid-cols-2 gap-md">
+<div class="bg-white p-4 rounded-xl border border-outline-variant hover:shadow-md transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-secondary text-3xl group-hover:scale-110 transition-transform" data-icon="camera_alt">camera_alt</span>
+<span class="font-label-caps text-on-surface">CÁMARAS</span>
+</div>
+<div class="bg-white p-4 rounded-xl border border-outline-variant hover:shadow-md transition-all cursor-pointer flex flex-col items-center justify-center gap-2 group">
+<span class="material-symbols-outlined text-secondary text-3xl group-hover:scale-110 transition-transform" data-icon="shutter_speed">shutter_speed</span>
+<span class="font-label-caps text-on-surface">LENTES</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating Action Button - Only for POS Context -->
+<button class="fixed bottom-lg right-lg w-14 h-14 bg-secondary text-on-secondary rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 md:hidden">
+<span class="material-symbols-outlined text-3xl" data-icon="qr_code_scanner">qr_code_scanner</span>
+</button>
+</body></html>

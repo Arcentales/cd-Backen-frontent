@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e5eeff",
+                    "secondary": "#006c49",
+                    "on-primary-fixed": "#001453",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#00714d",
+                    "inverse-primary": "#b8c4ff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#454748",
+                    "on-primary-container": "#a8b8ff",
+                    "on-secondary-fixed": "#002113",
+                    "secondary-container": "#6cf8bb",
+                    "primary-container": "#1e40af",
+                    "primary": "#00288e",
+                    "on-surface": "#121c28",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#494b4c",
+                    "background": "#f8f9ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-dim": "#d1dbec",
+                    "outline-variant": "#c4c5d5",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f8f9ff",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f8f9ff",
+                    "on-primary-fixed-variant": "#173bab",
+                    "outline": "#757684",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#3755c3",
+                    "inverse-surface": "#27313e",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#dde1ff",
+                    "on-background": "#121c28",
+                    "inverse-on-surface": "#eaf1ff",
+                    "surface-variant": "#d9e3f4",
+                    "primary-fixed-dim": "#b8c4ff",
+                    "surface-container-highest": "#d9e3f4",
+                    "on-tertiary-fixed": "#191c1d",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#e1e3e4",
+                    "tertiary": "#323536",
+                    "tertiary-fixed-dim": "#c5c7c8",
+                    "on-tertiary-container": "#b9bbbc",
+                    "surface-container-high": "#dfe9fa",
+                    "surface-container-low": "#eef4ff",
+                    "on-surface-variant": "#444653"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "gutter": "24px",
+                    "md": "16px",
+                    "container-max": "1280px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "2xl": "48px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "h3": ["Inter"],
+                    "h1": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "button": ["Inter"],
+                    "h2": ["Inter"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "h3": ["20px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "600"}],
+                    "h1": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "400"}],
+                    "button": ["14px", {"lineHeight": "1", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "h2": ["24px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #f8f9ff;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-full sticky left-0 top-0 overflow-y-auto bg-gray-50 dark:bg-slate-950 h-screen w-64 border-r border-gray-200 dark:border-gray-800 font-['Inter'] text-sm font-medium flat no-shadows">
+<div class="p-6">
+<div class="text-lg font-black tracking-tight text-blue-900 dark:text-blue-100 uppercase">Gestión Local</div>
+<div class="text-xs text-gray-500 font-semibold mt-1">Administrador</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 transition-transform active:scale-95 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Panel de Control</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-transform active:scale-95 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span>Inventario</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-transform active:scale-95 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="point_of_sale">point_of_sale</span>
+<span>Punto de Venta</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-transform active:scale-95 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span>Reportes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-transform active:scale-95 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 border-r-4 border-blue-700 dark:border-blue-400 font-semibold" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Configuración</span>
+</a>
+</nav>
+<div class="p-4 border-t border-gray-200 dark:border-gray-800">
+<a class="flex items-center gap-3 px-4 py-3 transition-transform active:scale-95 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-900 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Cerrar Sesión</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center px-6 py-3 w-full bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-gray-800 shadow-sm font-['Inter'] antialiased">
+<div class="flex items-center gap-4">
+<h1 class="text-xl font-bold text-blue-800 dark:text-blue-200">ComercioPro</h1>
+<span class="text-gray-300">|</span>
+<h2 class="text-body-md font-medium text-on-surface">Configuración del Sistema</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center bg-gray-50 px-3 py-1.5 rounded-lg border border-gray-200">
+<span class="material-symbols-outlined text-gray-400 text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm ml-2 w-48" placeholder="Buscar ajuste..." type="text"/>
+</div>
+<button class="p-2 text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center overflow-hidden border border-blue-200">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg0jCbqXJZnvuagxEalZuj9CibPY_01fwNFnZkf5XWhCUzKAWCFmc5X3bT2SxybGq4odlqPE2bn9s2QDtpzOMDUMWBiujS-TmLK_T2Cfq7_pkAEHz1d1tIoxctOkcT6QRvOxhTKanTAbsMBygvMtT_kwNjmfpoDDLeP8kwlFIU53d76bDHvWMOpxEFlSdGAnwfJcmcpjlzhlz-iAcM-1NMAGO1D6cZTxMJ64Mp8ofiEyYO1M33zSB1TU7TkupjKquCguxOLol0yoI1"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-gutter lg:p-xl max-w-container-max mx-auto w-full">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Internal Navigation List -->
+<nav class="lg:col-span-3 flex flex-col gap-2">
+<button class="flex items-center gap-3 px-4 py-3 rounded-xl bg-white shadow-sm border-l-4 border-primary text-primary font-semibold text-left transition-all">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="text-body-sm">Perfil del Negocio</span>
+</button>
+<button class="flex items-center gap-3 px-4 py-3 rounded-xl bg-transparent hover:bg-white/50 text-on-surface-variant font-medium text-left transition-all">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="text-body-sm">Facturación</span>
+</button>
+<button class="flex items-center gap-3 px-4 py-3 rounded-xl bg-transparent hover:bg-white/50 text-on-surface-variant font-medium text-left transition-all">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-body-sm">Gestión de Usuarios</span>
+</button>
+<button class="flex items-center gap-3 px-4 py-3 rounded-xl bg-transparent hover:bg-white/50 text-on-surface-variant font-medium text-left transition-all">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+<span class="text-body-sm">Preferencias</span>
+</button>
+</nav>
+<!-- Main Configuration Form -->
+<div class="lg:col-span-9 space-y-gutter">
+<!-- Profile Section -->
+<section class="bg-white rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="p-lg border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-low/30">
+<div>
+<h3 class="font-h3 text-on-surface">Perfil del Negocio</h3>
+<p class="text-body-sm text-on-surface-variant">Información pública y fiscal de su empresa.</p>
+</div>
+<button class="px-md py-sm bg-primary text-on-primary rounded-lg font-button hover:bg-primary-container transition-colors shadow-sm">
+                                    Guardar Cambios
+                                </button>
+</div>
+<div class="p-lg grid grid-cols-1 md:grid-cols-2 gap-xl">
+<div class="space-y-md">
+<div class="flex flex-col gap-xs">
+<label class="text-label-caps text-on-surface-variant">Nombre Comercial</label>
+<input class="w-full px-md py-sm rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary bg-background" type="text" value="ComercioPro Solutions"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-caps text-on-surface-variant">NIT / RUT</label>
+<input class="w-full px-md py-sm rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary bg-background" type="text" value="900.123.456-7"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-caps text-on-surface-variant">Dirección Física</label>
+<input class="w-full px-md py-sm rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary bg-background" type="text" value="Calle 100 #15-32, Bogotá, Colombia"/>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center p-xl border-2 border-dashed border-outline-variant rounded-xl bg-surface-container-lowest">
+<div class="w-24 h-24 rounded-full bg-surface-variant flex items-center justify-center mb-md overflow-hidden relative group cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A clean and professional corporate minimalist logo featuring a geometric abstract shape in vibrant blue against a pure white circular background. The lighting is bright and high-key, emphasizing a modern light-mode interface aesthetic. The image is framed as a profile avatar or business icon within a sleek user dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmL7B2eSNH-0JX8WJ3foXHQ2bMccdClV9R-FRk9PuqFSmK1pqvcqOjzrW8BmfmGYilWPGULrfOp29ukg-fob8BDJ2HB7OSC8P4fiHL53KBbAs8DIvr8WAk5s5ecuXCCAoBrAL-ZOJlDCXYX4ICRsYznd1nUvx0Nq8TE99lt4Ra0NfMP8P_xgKSXyCOYinquK3hm5PL2eIi2mdtRoukehJTwV4wUELqTdm6FkjmCOpc1ymt17zC7qOwrDqmXkl1iBFWsrCPybCRaVZW"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-white" data-icon="add_a_photo">add_a_photo</span>
+</div>
+</div>
+<span class="text-label-caps text-primary">Subir Logotipo</span>
+<p class="text-xs text-on-surface-variant mt-sm">PNG o JPG. Máx. 2MB</p>
+</div>
+</div>
+</section>
+<!-- Billing Section -->
+<section class="bg-white rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="p-lg border-b border-outline-variant/20 bg-surface-container-low/30">
+<h3 class="font-h3 text-on-surface">Configuración de Facturación</h3>
+<p class="text-body-sm text-on-surface-variant">Gestione la numeración y aspectos tributarios.</p>
+</div>
+<div class="p-lg grid grid-cols-1 md:grid-cols-3 gap-lg">
+<div class="flex flex-col gap-xs">
+<label class="text-label-caps text-on-surface-variant">Próximo Número</label>
+<div class="flex items-center">
+<span class="px-3 py-2 bg-surface-variant border border-r-0 border-outline-variant rounded-l-lg text-sm text-on-surface-variant font-medium">FAC-</span>
+<input class="w-full px-md py-sm rounded-r-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary" type="number" value="1054"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-caps text-on-surface-variant">Impuesto Predeterminado (%)</label>
+<input class="w-full px-md py-sm rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary" type="number" value="19"/>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="text-label-caps text-on-surface-variant">Moneda Base</label>
+<select class="w-full px-md py-sm rounded-lg border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary">
+<option>COP - Peso Colombiano</option>
+<option>USD - Dólar Estadounidense</option>
+<option>EUR - Euro</option>
+<option>MXN - Peso Mexicano</option>
+</select>
+</div>
+</div>
+</section>
+<!-- User Management Section (Compact Table Pattern) -->
+<section class="bg-white rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden">
+<div class="p-lg border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-low/30">
+<div>
+<h3 class="font-h3 text-on-surface">Gestión de Usuarios</h3>
+<p class="text-body-sm text-on-surface-variant">Asigne roles y permisos a sus empleados.</p>
+</div>
+<button class="flex items-center gap-2 px-md py-sm border border-primary text-primary rounded-lg font-button hover:bg-primary/5 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="person_add">person_add</span>
+<span>Invitar Usuario</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-variant/20">
+<tr>
+<th class="px-lg py-sm text-label-caps text-on-surface-variant">Usuario</th>
+<th class="px-lg py-sm text-label-caps text-on-surface-variant">Rol</th>
+<th class="px-lg py-sm text-label-caps text-on-surface-variant">Estado</th>
+<th class="px-lg py-sm text-label-caps text-on-surface-variant text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-3">
+<img alt="Employee avatar" class="w-8 h-8 rounded-full bg-blue-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1An5L_Cq5IXcucwJ2jBXWnQb9IOisn1JkHtAiLbtBMiWHTN6Tx1i27-cG13pRIhYVxtJrvbs-8aAp9OQKDV1an5nk0ths-bJWuTTE2U7mpBERt5DkHF-OGVWnhBtyK-URJadWS_EgyWWYFO7AXaTzJ5PE9R5a9ilJEutWCNsB4Dd4MUXZYFPDcky8uCgZyNs4rSDW2TeW99CeOkgDCPpRwfmFruO4y7GYyUgbpUU5ceJAZZ_W3YT7pY96Oo5_RK9Xht1c1UvSyoeO"/>
+<div>
+<p class="font-medium text-body-sm">Carlos Ramírez</p>
+<p class="text-xs text-on-surface-variant">carlos@comerciopro.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 rounded bg-secondary-container text-on-secondary-fixed-variant text-xs font-semibold">Administrador</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-body-sm text-secondary">Activo</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="p-1 hover:bg-surface-variant rounded transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="edit">edit</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="px-lg py-md">
+<div class="flex items-center gap-3">
+<img alt="Employee avatar" class="w-8 h-8 rounded-full bg-blue-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqlIvLuVHrS2DTklwkjo-7EVpSfLrFU72Lljo4rrcNgotT708eJXMobRrdUtCVXeJhMeCW3fdtZr13SrKnKHa0V2Wa0ni-048ZWb9_c342qHusxzmjuogNfQOb9INX_zA5G22O8KSUoIjo83I7NUHnZJtT2_Ys_lxF1unWb6L7GpV7BJE3VRxUPOMFBdVeMiAAnYV6O43PLkp18jFJ3bmHreWGOjppaqL1FTRYxJDSkO7JMBxC2r4ZX_eMT8CHRePitMU6pzkHdeia"/>
+<div>
+<p class="font-medium text-body-sm">Sara Montoya</p>
+<p class="text-xs text-on-surface-variant">sara.sales@comerciopro.com</p>
+</div>
+</div>
+</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 rounded bg-surface-variant text-on-surface-variant text-xs font-semibold">Cajero</span>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-body-sm text-secondary">Activo</span>
+</div>
+</td>
+<td class="px-lg py-md text-right">
+<button class="p-1 hover:bg-surface-variant rounded transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="edit">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Preferences Section (Grid Layout) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="dark_mode">dark_mode</span>
+</div>
+<div>
+<h4 class="font-medium text-on-surface">Modo Oscuro</h4>
+<p class="text-xs text-on-surface-variant">Reduzca la fatiga visual por la noche.</p>
+</div>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<div class="w-11 h-6 bg-surface-variant rounded-full peer-checked:bg-primary"></div>
+<div class="absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-all"></div>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl shadow-sm border border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+</div>
+<div>
+<h4 class="font-medium text-on-surface">Idioma</h4>
+<p class="text-xs text-on-surface-variant">Configuración de visualización.</p>
+</div>
+</div>
+<select class="text-sm border-none focus:ring-0 bg-transparent font-semibold text-primary cursor-pointer">
+<option>Español</option>
+<option>English</option>
+<option>Português</option>
+</select>
+</div>
+</section>
+</div>
+</div>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden sticky bottom-0 z-40 bg-white border-t border-gray-200 flex justify-around py-3">
+<button class="flex flex-col items-center gap-1 text-gray-500">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px]">Inicio</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-500">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-[10px]">Stock</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-blue-700 font-bold">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-[10px]">Config.</span>
+</button>
+</nav>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,14 @@
+Proyecto:
+
+
+
+Diseño:   
+
+stitch IA. luego pasarlo a figma
+
+
+
+backen:
+
+nodejs
+posdesd
